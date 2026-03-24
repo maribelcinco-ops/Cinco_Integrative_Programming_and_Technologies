@@ -46,24 +46,40 @@
 
 <br><br>
 
-<button type="submit">Register</button>
+<button type="submit">
+  {{ editIndex === null ? 'Register' : 'Update' }}
+</button>
 
 </form>
 
 <p>Already have an account? <a href="#">Login</a></p>
 
-<table>
+<hr>
+
+<!-- 🔍 SEARCH -->
+<input type="text" placeholder="Search username..." [(ngModel)]="searchText" (input)="searchUser()">
+
+<br><br>
+
+<table border="1">
 <thead>
 <tr>
 <th>Username</th>
 <th>Email</th>
+<th>Actions</th>
 </tr>
 </thead>
 
 <tbody>
-<tr *ngFor="let u of users">
+<tr *ngFor="let u of filteredUsers; let i = index">
 <td>{{u.username}}</td>
 <td>{{u.email}}</td>
+
+<td>
+  <button (click)="editUser(i)">Edit</button>
+  <button (click)="deleteUser(i)">Delete</button>
+</td>
+
 </tr>
 </tbody>
 </table>

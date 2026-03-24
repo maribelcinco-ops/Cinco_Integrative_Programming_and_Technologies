@@ -1,48 +1,113 @@
 body{
-margin:0;
-font-family:Arial, sans-serif;
-background-color:#790855;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
+  margin:0;
+  font-family:Arial, sans-serif;
+
+  /* 🌈 Neon animated gradient */
+  background: linear-gradient(
+    270deg,
+    #ff00ff,
+    #00ffff,
+    #8a2be2,
+    #ff1493
+  );
+
+  background-size: 800% 800%;
+  animation: neonBG 12s ease infinite;
+
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
+/* ✨ Animation */
+@keyframes neonBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container with neon glow */
 .container{
-width:350px;
-margin:auto;
-background:#d46fb3; 
-padding:30px;
-border-radius:10px;
-color:white;
+  width:350px;
+  margin:auto;
+  background: rgba(20, 0, 40, 0.8);
+  padding:30px;
+  border-radius:12px;
+  color:white;
+
+  /* Neon glow effect */
+  box-shadow: 
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff,
+    0 0 40px #9900ff;
 }
 
-input,select{
-width:100%;
-padding:10px;
-margin:10px 0;
-border-radius:5px;
-border:none;
+/* Neon inputs */
+input, select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:5px;
+  border:1px solid #ff00ff;
+  background: transparent;
+  color:white;
+
+  box-shadow: 0 0 5px #ff00ff inset;
 }
 
+/* Placeholder color */
+input::placeholder{
+  color:#ccc;
+}
+
+/* Neon button */
 button{
-width:100%;
-padding:12px;
-background:linear-gradient(90deg,#e69dc7,#6366f1);
-color:white;
-border:none;
-border-radius:6px;
-cursor:pointer;
+  width:100%;
+  padding:12px;
+  background: linear-gradient(90deg,#ff00ff,#00ffff);
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+
+  /* Glow */
+  box-shadow: 
+    0 0 10px #ff00ff,
+    0 0 20px #00ffff;
 }
 
+/* Button hover glow */
+button:hover{
+  transform: scale(1.05);
+  box-shadow: 
+    0 0 20px #ff00ff,
+    0 0 40px #00ffff;
+}
+
+/* Neon table */
 table{
-width:100%;
-margin-top:20px;
-border-collapse:collapse;
+  width:100%;
+  margin-top:20px;
+  border-collapse:collapse;
+
+  box-shadow: 0 0 10px #00ffff;
 }
 
-th,td{
-border:1px solid white;
-padding:8px;
-text-align:center;
+th, td{
+  border:1px solid #00ffff;
+  padding:8px;
+  text-align:center;
+}
+
+/* Header glow */
+th{
+  color:#00ffff;
+  text-shadow: 0 0 5px #00ffff;
+}
+
+/* Message glow */
+p{
+  text-align:center;
+  text-shadow: 0 0 8px #00ffcc;
 }
